@@ -8,7 +8,7 @@
 
 ![Screenshot_20260209_024058_com_tencent_mp_MainAct.jpg](Screenshot_20260209_024058_com_tencent_mp_MainAct.jpg)
 
-先把咱们的交流大本营放出来，欢迎志同道合的朋友加入 **QQ群：562721026**。
+先把咱们的交流大本营放出来，欢迎志同道合的朋友加入 **AspMat 交流群：1087789652**。
 
 好了，寒暄过后，咱们进入正题。今天主要通过 Python 自动化，来聊一聊 Aspen 中一个非常重要但常被忽视的概念——**AttributeValue**。
 

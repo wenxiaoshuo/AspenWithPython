@@ -39,7 +39,12 @@
 
 * **📺 B站主页**：[MrsJone (点击跳转)](https://space.bilibili.com/518872406?spm_id_from=333.1007.0.0)
 * **📢 微信公众号**：MrsJone的破站
-* **👥 交流 QQ 群**：`562721026` (欢迎加入！)
+* **👥 AspMat 交流群**：`1087789652` (欢迎加入！)
+
+<div align="center" style="margin: 20px 0;">
+    <img src="images/aspmata_qr.png" width="220" alt="AspMat 交流群二维码">
+    <p><strong>AspMat 交流群 · 1087789652</strong></p>
+</div>
 
 !!! note "联系作者"
     如果你有技术问题或合作意向，可以通过以下方式联系我：

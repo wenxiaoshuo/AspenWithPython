@@ -49,7 +49,7 @@
 
 * **📺 B站 (Bilibili)**: [MrsJone 的个人空间](https://space.bilibili.com/518872406?spm_id_from=333.1007.0.0)
 * **📢 微信公众号**: `MrsJone的破站`
-* **👥 交流 QQ 群**: `562721026`
+* **👥 AspMat 交流群**: `1087789652`
 * **💻 个人 QQ**: `1422151772`
 * **📱 个人微信**: `wenxiaoshuo12138`
 

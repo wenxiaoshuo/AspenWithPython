@@ -84,4 +84,11 @@ At -1.021500 9.264200
 
 ---
 
-公众号：**MrsJone的破站** · 交流群：**562721026**
+## 交流群
+
+<div align="center" style="margin: 20px 0;">
+  <img src="images/aspmata_qr.png" width="230" alt="AspMat 交流群二维码">
+  <p><strong>AspMat 交流群</strong> · <strong>1087789652</strong></p>
+</div>
+
+公众号：**MrsJone的破站**
