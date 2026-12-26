@@ -56,6 +56,10 @@ markdown_extensions:
 # --- 导航栏设置 (手动排版) ---
 nav:
   - 首页: index.md
+  - 生蚝化工-自动画图:
+      - 专栏介绍: 生蚝化工-自动画图/index.md
+      - 在线生成 bkp: https://wenxiaoshuo.github.io/AspenWithPython/生蚝化工-自动画图/generator/
+      - 原理说明: 生蚝化工-自动画图/原理说明.md
   - 学习笔记:
       - Python联动技巧: Python与Aspen联动的一些技巧总结/Python与Aspen联动的一些技巧总结.md
       - 遗传算法优化: 使用遗传算法与python对反应器优化.md

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>在线生成 bkp · 生蚝化工-自动画图</title>
+  <meta name="description" content="上传一张图片，直接在浏览器里生成 Aspen Plus bkp 文件。图片不上传、不需安装软件。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231f3a5f'/%3E%3Ccircle cx='22' cy='24' r='4' fill='%23fff'/%3E%3Ccircle cx='42' cy='24' r='4' fill='%23fff'/%3E%3Ccircle cx='32' cy='40' r='4' fill='%23f4a261'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="generator-page">
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="../">生蚝化工<span>-自动画图</span></a>
+    <nav>
+      <a href="../../">AspenWithPython</a>
+      <a href="../">专栏介绍</a>
+      <a href="./">在线生成 bkp</a>
+      <a href="../原理说明/">原理说明</a>
+      <a href="https://github.com/wenxiaoshuo/AspenWithPython">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="gen-hero">
+    <div class="container">
+      <p class="eyebrow">纯浏览器生成 · 图片不上传</p>
+      <h1>上传一张图，<span class="accent">直接生成 bkp</span></h1>
+      <p class="lead">网页会在线提取黑白线稿、做骨架采样，再把模块坐标写进 2000/3000 模板。最后下载的就是能直接用 Aspen Plus 打开的 bkp。</p>
+      <div class="gen-pills">
+        <span>✓ 不上传服务器</span><span>✓ 支持拖拽图片</span><span>✓ 自动选 2000/3000 模板</span><span>✓ 生成后直接下载</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="workspace" class="section gen-section">
+    <div class="container gen-layout">
+      <aside class="gen-panel gen-controls">
+        <div class="panel-title">
+          <div><span class="step-tag">01</span><h2>选择图片</h2></div>
+          <button id="sampleBtn" class="text-btn" type="button">载入示例</button>
+        </div>
+        <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp" hidden>
+        <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="选择或拖入图片">
+          <div class="drop-icon">＋</div>
+          <strong id="dropTitle">点击选择或把图片拖到这里</strong>
+          <span id="dropSub">JPG / PNG / WebP，建议人物或轮廓清楚一些</span>
+        </div>
+
+        <div class="panel-title spaced">
+          <div><span class="step-tag">02</span><h2>设置参数</h2></div>
+        </div>
+        <div class="field-block">
+          <label for="nInput">模块数 N</label>
+          <div class="quick-row">
+            <button class="chip" type="button" data-n="30">30 快速</button>
+            <button class="chip" type="button" data-n="500">500</button>
+            <button class="chip" type="button" data-n="2000">2000</button>
+            <button class="chip" type="button" data-n="3000">3000</button>
+          </div>
+          <input id="nInput" type="number" min="2" max="3000" step="1" value="30">
+          <p id="templateHint" class="field-hint">将使用 2000 模块模板；N 大于 2000 时自动改用 3000 模板。</p>
+        </div>
+        <div class="field-block">
+          <label for="sizingMode">尺寸方式</label>
+          <select id="sizingMode">
+            <option value="spacing">按模块间距（推荐）</option>
+            <option value="width">按整体宽度</option>
+          </select>
+          <p id="sizingHint" class="field-hint">保证相邻模块按指定间隙排队，2000/3000 模块时不容易叠在一起。</p>
+        </div>
+        <div class="field-grid">
+          <div class="field-block" id="spacingField">
+            <label for="spacingInput">模块间距</label>
+            <input id="spacingInput" type="number" min="0.2" max="20" step="0.1" value="2.5">
+          </div>
+          <div class="field-block is-hidden" id="widthField">
+            <label for="widthInput">整体宽度</label>
+            <input id="widthInput" type="number" min="2" max="500" step="1" value="36">
+          </div>
+          <div class="field-block">
+            <label for="centerXInput">中心 X</label>
+            <input id="centerXInput" type="number" step="1" value="0">
+          </div>
+          <div class="field-block">
+            <label for="centerYInput">中心 Y</label>
+            <input id="centerYInput" type="number" step="1" value="0">
+          </div>
+        </div>
+
+        <button id="generateBtn" class="btn primary gen-main-btn" type="button" disabled>生成并下载 bkp</button>
+        <a id="downloadAgain" class="btn ghost gen-download-again is-hidden" download>再次下载生成的 bkp</a>
+        <div id="statusBox" class="status-box" aria-live="polite">
+          <strong>还没有图片</strong>
+          <span>选一张图后，网页会先出线稿和采样预览。</span>
+        </div>
+      </aside>
+
+      <section class="gen-panel gen-preview">
+        <div class="preview-head">
+          <div><span class="step-tag">03</span><h2>预览与生成</h2></div>
+          <span id="algoBadge" class="algo-badge">等待图片</span>
+        </div>
+        <div class="preview-grid">
+          <figure class="preview-card">
+            <canvas id="sourceCanvas" width="640" height="640"></canvas>
+            <figcaption>原图预览</figcaption>
+          </figure>
+          <figure class="preview-card">
+            <canvas id="planCanvas" width="640" height="640"></canvas>
+            <figcaption>黑白线稿 + 红点采样</figcaption>
+          </figure>
+        </div>
+        <div id="progressWrap" class="progress-wrap is-hidden">
+          <div class="progress-label"><span id="progressText">正在处理</span><span id="progressValue">0%</span></div>
+          <div class="progress-track"><i id="progressBar"></i></div>
+        </div>
+        <dl id="stats" class="stats-grid">
+          <div><dt>实际模块数</dt><dd id="statCount">—</dd></div>
+          <div><dt>线稿像素</dt><dd id="statPixels">—</dd></div>
+          <div><dt>整体宽度</dt><dd id="statWidth">—</dd></div>
+          <div><dt>整体高度</dt><dd id="statHeight">—</dd></div>
+        </dl>
+        <div class="gen-note">
+          <strong>生成原理</strong>
+          <p>网页只修改 bkp 的 <code>PFSVData</code>：替换前 N 个模块的 <code>At x y</code>、清除 <code>Unplaced</code>、更新 <code>SIZE</code>，并把模板里多余的模块放到画布外。模型本体、物性方法和模板中的其他数据不改。</p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section id="how" class="section alt">
+    <div class="container">
+      <h2>怎么用</h2>
+      <div class="gen-how-grid">
+        <article><b>1</b><h3>上传图片</h3><p>点击选择或直接拖入。图片只在你的浏览器里处理，不会传到服务器。</p></article>
+        <article><b>2</b><h3>看预览</h3><p>右边会显示黑白线稿和红点。第一次建议用 30 个点，确认轮廓没问题再切 2000/3000。</p></article>
+        <article><b>3</b><h3>下载 bkp</h3><p>点“生成并下载”，浏览器会输出 bkp。用 Aspen Plus 打开，就能看到 HEATER 模块排成的图。</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>生蚝化工-自动画图 · 在线 bkp 生成器</p>
+    <p class="muted">仅供课堂演示、科普与娱乐；实际工艺设计请按工艺条件计算。</p>
+  </div>
+</footer>
+
+<script src="templates.js"></script>
+<script src="generator.js"></script>
+</body>
+</html>

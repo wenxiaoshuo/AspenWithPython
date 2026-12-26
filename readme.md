@@ -20,6 +20,21 @@
 
 ---
 
+## 🖼️ 新专栏：生蚝化工-自动画图
+
+把一张图片在线变成 Aspen Plus bkp，不需要后端，也不需要安装客户端：
+
+1. 上传动漫头像、照片、手绘稿或黑白工程图；
+2. 浏览器提取黑白线稿，做骨架细化与最远点采样；
+3. 改写 2000/3000 模板中的 `PFSVData`；
+4. 直接下载 bkp，用 Aspen Plus 打开就能看到 HEATER 模块排成的图案。
+
+* **专栏介绍**：[生蚝化工-自动画图](https://wenxiaoshuo.github.io/AspenWithPython/%E7%94%9F%E8%9A%9D%E5%8C%96%E5%B7%A5-%E8%87%AA%E5%8A%A8%E7%94%BB%E5%9B%BE/)
+* **在线生成 bkp**：[打开生成器](https://wenxiaoshuo.github.io/AspenWithPython/%E7%94%9F%E8%9A%9D%E5%8C%96%E5%B7%A5-%E8%87%AA%E5%8A%A8%E7%94%BB%E5%9B%BE/generator/)
+* **原理说明**：[查看算法和 bkp 结构](https://wenxiaoshuo.github.io/AspenWithPython/%E7%94%9F%E8%9A%9D%E5%8C%96%E5%B7%A5-%E8%87%AA%E5%8A%A8%E7%94%BB%E5%9B%BE/%E5%8E%9F%E7%90%86%E8%AF%B4%E6%98%8E/)
+
+---
+
 ## 🧑‍🎓 作者简介 (About Me)
 
 我是 **MrsJone**，一名热爱技术探索的化工学子。
