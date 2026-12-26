@@ -242,6 +242,26 @@
   
   
   
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../%E7%94%9F%E8%9A%9D%E5%8C%96%E5%B7%A5-%E8%87%AA%E5%8A%A8%E7%94%BB%E5%9B%BE/" class="md-tabs__link">
+          
+  
+  
+  生蚝化工-自动画图
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
     
   
   
@@ -356,6 +376,147 @@
       
   
   
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    生蚝化工-自动画图
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    生蚝化工-自动画图
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%94%9F%E8%9A%9D%E5%8C%96%E5%B7%A5-%E8%87%AA%E5%8A%A8%E7%94%BB%E5%9B%BE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专栏介绍
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://wenxiaoshuo.github.io/AspenWithPython/生蚝化工-自动画图/generator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    在线生成 bkp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%94%9F%E8%9A%9D%E5%8C%96%E5%B7%A5-%E8%87%AA%E5%8A%A8%E7%94%BB%E5%9B%BE/%E5%8E%9F%E7%90%86%E8%AF%B4%E6%98%8E/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    原理说明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -375,10 +536,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
             
   
   
@@ -396,8 +557,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -582,10 +743,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
             
   
   
@@ -603,8 +764,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -726,7 +887,7 @@ import pythoncom</p>
 <h1 id="2-hapattributenumber">2. 找到 HAPAttributeNumber 枚举<a class="headerlink" href="#2-hapattributenumber" title="Permanent link">&para;</a></h1>
 <p>for i in range(tlb.GetTypeInfoCount()):
     ti = tlb.GetTypeInfo(i)
-    name, <em>_ = tlb.GetDocumentation(i)   # 用 </em>_ 吃掉剩余 3 个返回值
+    name, *_ = tlb.GetDocumentation(i)   # 用 *_ 吃掉剩余 3 个返回值
     if name == 'HAPAttributeNumber':
         break</p>
 <h1 id="3">3. 枚举每个成员<a class="headerlink" href="#3" title="Permanent link">&para;</a></h1>
@@ -779,7 +940,7 @@ print(c)</p>
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>```Plain Text
 <a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>HAP_UNITROW=2
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>c=aspen.Tree.FindNode(r&quot;\Data\Blocks\B1\Output\B_TEMP\1&quot;).AttributeValue(HAP_UNITROW)
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>c=aspen.Tree.FindNode(r"\Data\Blocks\B1\Output\B_TEMP\1").AttributeValue(HAP_UNITROW)
 <a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>print(c)
 <a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>#22
 </code></pre></div>
@@ -797,9 +958,9 @@ for i in h:
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>![image.png](image 8.png)
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>```Plain Text
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>h=aspen.Tree.FindNode(&quot;\Data\Blocks\B1\Input\ALGORITHM&quot;)
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>h=aspen.Tree.FindNode("\Data\Blocks\B1\Input\ALGORITHM")
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>h.AttributeValue(19)
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>#&#39;收敛方法。除非收敛 = 自定义(&quot;规定 | 设置 | 配置&quot;页)，否则不能修改。&#39;
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>#'收敛方法。除非收敛 = 自定义("规定 | 设置 | 配置"页)，否则不能修改。'
 </code></pre></div></p>
 <p>五.进阶：如何修改属性 (SetAttributeValue)</p>
 <p>在 Python 中使用 <code>help(node)</code> 往往查不到详细文档，但在 COM 接口层面，它的定义如下：</p>
